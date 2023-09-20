@@ -45,7 +45,7 @@ aba_original <- fread(
 )
 
 aba <- fread(
-	"Reads/output/heuristic_counts.tsv",
+	"Reads/output/heuristic_counts.tsv.gz",
 	header = FALSE,
 	col.names = c("condition", "spacer", "count")
 )
@@ -59,7 +59,7 @@ aba <- aba %>%
 # aba_key <- fread("/home/ryandward/Git/mismatch/aba_found.tsv") %>% rename(spacer = variant)
 # aba_key <- aba %>% select(spacer) %>% unique %>% anti_join(aba_key) %>% rbind(aba_key, fill = TRUE)
 
-aba_key <- fread("aba_key_found.tsv")
+aba_key <- fread("aba_key_found.tsv.gz")
 
 aba_key <- aba_key %>% 
 	mutate(
